@@ -1,0 +1,107 @@
+                    </button>
+                    <button onclick="adminMaxStats()" class="admin-btn" style="background: #FF9800;">
+                        Макс. статы
+                    </button>
+                </div>
+                
+                <!-- НОВАЯ КНОПКА ДЛЯ СБРОСА ПРОГРЕССА ВСЕХ ИГРОКОВ -->
+                <div class="admin-panel-item">
+                    <h4>🔄 Сброс прогресса</h4>
+                    <button onclick="adminResetAllPlayers()" class="admin-btn" style="background: #ff4444;">
+                        Сбросить прогресс всех игроков
+                    </button>
+                </div>
+            </div>
+            
+            <div style="margin-top: 20px; border-top: 1px solid #444; padding-top: 10px;">
+                <button onclick="showMainMenu()" class="btn-ans" style="width: 100%;">
+                    ⬅️ Назад в Меню
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ОКНО ЛИДЕРБОРДА -->
+    <div id="leaderboard-modal" class="modal">
+        <div class="modal-box">
+            <h2>🏆 Топ 30 игроков</h2>
+            
+            <div class="leaderboard-tabs">
+                <button class="leaderboard-tab active" onclick="switchLeaderboardTab('apples')">🍎 По яблокам</button>
+                <button class="leaderboard-tab" onclick="switchLeaderboardTab('friendship')">❤️ По дружбе</button>
+            </div>
+            
+            <div class="leaderboard-container">
+                <table class="leaderboard-table" id="leaderboard-apples-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Игрок</th>
+                            <th>🍎 Яблоки</th>
+                            <th>❤️ Дружба</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-apples-body">
+                        <!-- Заполнится динамически -->
+                    </tbody>
+                </table>
+                
+                <table class="leaderboard-table" id="leaderboard-friendship-table" style="display: none;">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Игрок</th>
+                            <th>❤️ Дружба</th>
+                            <th>🍎 Яблоки</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-friendship-body">
+                        <!-- Заполнится динамически -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <p style="font-size: 0.8em; color: #aaa; margin-top: 10px;">
+                * Топ обновляется при сохранении прогресса
+            </p>
+            
+            <button class="btn-ans" onclick="showMainMenu()" style="margin-top: 15px;">⬅️ Назад в Меню</button>
+        </div>
+    </div>
+
+    <!-- ОКНО ПРОМОКОДОВ -->
+    <div id="promo-modal" class="modal">
+        <div class="modal-box">
+            <h2>🎁 Промокоды</h2>
+            <p>Введите промокод, чтобы получить бонус:</p>
+            <input type="text" id="promo-code-input" placeholder="Введите промокод (маленькими буквами)" style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #555; background: #222; color: white; margin-bottom: 15px; box-sizing: border-box;">
+            <button onclick="activatePromoCode()" class="btn-ans btn-primary">🎁 Активировать промокод</button>
+            
+            <div style="margin-top: 20px; border-top: 1px solid #444; padding-top: 10px;">
+                <p style="font-size: 0.9em; margin-bottom: 5px; color: #ccc;">
+                    Все промокоды вводятся исключительно с маленькой буквой на русском языке.
+                </p>
+            </div>
+            
+            <button class="btn-ans" onclick="showMainMenu()" style="margin-top: 15px;">⬅️ Назад в Меню</button>
+        </div>
+    </div>
+
+    <!-- ОКНО НАСТРОЕК -->
+    <div id="settings-modal" class="modal">
+        <div class="modal-box">
+            <h2>⚙️ Настройки</h2>
+            
+            <div class="settings-item">
+                <span>Громкость звуков:</span>
+                <input type="range" min="0" max="100" value="50" class="volume-slider" id="volume-slider">
+                <span id="volume-value">50%</span>
+            </div>
+            
+            <div class="settings-item">
+                <span>Фоновая музыка:</span>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="music-toggle">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>

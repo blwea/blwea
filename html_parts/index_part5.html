@@ -1,0 +1,103 @@
+            <p>🪙 Монет: <span id="shop-coins-count" class="chest-price">0</span></p>
+
+            <!-- ВКЛАДКИ МАГАЗИНА -->
+            <div class="shop-tabs">
+                <button class="shop-tab active" onclick="switchShopTab('skins')">🐍 Скины</button>
+                <button class="shop-tab" onclick="switchShopTab('chests')">📦 Кейсы</button>
+                <button class="shop-tab" onclick="switchShopTab('potions')">🧪 Зелья</button>
+            </div>
+            
+            <!-- СОДЕРЖАНИЕ ВКЛАДКИ СКИНОВ -->
+            <div id="skins-tab-content" class="shop-content active">
+                <h3 style="margin-top: 10px;">Скины для змейки</h3>
+                <div class="shop-grid" id="snake-skins-shop-grid">
+                    <!-- Заполнится динамически -->
+                </div>
+                
+                <h3 style="margin-top: 20px;">Скины для яблок</h3>
+                <div class="shop-grid" id="apple-skins-shop-grid">
+                    <!-- Заполнится динамически -->
+                </div>
+            </div>
+            
+            <!-- СОДЕРЖАНИЕ ВКЛАДКИ КЕЙСОВ -->
+            <div id="chests-tab-content" class="shop-content">
+                <h3 style="margin-top: 10px;">Кейсы</h3>
+                <div class="shop-grid" id="chests-shop-grid">
+                    <!-- Заполнится динамически -->
+                </div>
+            </div>
+            
+            <!-- СОДЕРЖАНИЕ ВКЛАДКИ ЗЕЛИЙ -->
+            <div id="potions-tab-content" class="shop-content">
+                <h3 style="margin-top: 10px;">Зелья для фарм-режима</h3>
+                <div class="shop-grid" id="potions-shop-grid">
+                    <!-- Заполнится динамически -->
+                </div>
+            </div>
+            
+            <button class="btn-ans" onclick="showInventory()" style="margin-top: 15px;">🎒 Перейти в инвентарь</button>
+            <button class="btn-ans" onclick="showMainMenu()" style="margin-top: 10px;">⬅️ Назад в Меню</button>
+        </div>
+    </div>
+
+    <div id="quiz-modal" class="modal">
+        <div class="modal-box" style="border-color: var(--accent);">
+            <h3 id="lvl-title" style="color:var(--accent);">Вопрос</h3>
+            <p id="q-text" style="font-size: 1.1em; margin-bottom: 15px;">...</p>
+            <div id="answers-area"></div>
+        </div>
+    </div>
+
+    <div id="chest-open-modal" class="modal">
+        <div class="modal-box" style="border-color: var(--chest-accent);">
+            <h2 style="color: var(--chest-accent);">Открытие кейса!</h2>
+            <p>Вы получили:</p>
+            <h1 id="unlocked-skin-name" style="color: var(--accent); margin: 15px 0;">...</h1>
+            <div id="unlocked-skin-preview" class="skin-preview" style="width: 50px; height: 25px; margin-bottom: 20px;"></div>
+            <button class="btn-primary" onclick="openChestFinalize()">Отлично!</button>
+        </div>
+    </div>
+
+    <div id="lose-modal" class="modal">
+        <div class="modal-box" style="border-color: var(--danger);">
+            <h1 style="color: var(--danger); font-size: 2rem;">ТЫ ДУРАК!</h1>
+            <p>Ты исчерпал лимит ошибок. Змейка исчезла.</p>
+            <p>Твой прогресс дружбы был: <span id="lose-score">0</span>%</p>
+            <!-- ОБНОВЛЕНЫ КНОПКИ -->
+            <button class="btn-ans btn-primary" onclick="restartLevel()">🔄 Начать заново</button>
+            <button class="btn-ans" onclick="showMainMenu()">⬅️ Вернуться в меню</button>
+            <button class="btn-ans btn-tg" onclick="shareOnTelegram('lose')">📢 Поделиться в Telegram</button>
+            <button class="btn-ans" onclick="showLevelSelect()">Выбрать уровень</button>
+        </div>
+    </div>
+
+    <div id="win-modal" class="modal">
+        <div class="modal-box" style="border-color: var(--primary);">
+            <h2 style="color: var(--primary);">ЛУЧШИЕ ДРУЗЬЯ! 🎉</h2>
+            <p>Ты прошел все уровни и подружился со змейкой!</p>
+            <button class="btn-ans btn-primary" id="pet-btn" onclick="petSnake()">👋 Погладить змейку</button>
+            <button class="btn-ans btn-tg" onclick="shareOnTelegram('win')">📢 Поделиться в Telegram</button>
+            <button class="btn-ans" onclick="showMainMenu()" style="margin-top: 15px; font-size: 0.8rem; background: #333;">🏠 Вернуться в Главное меню</button>
+        </div>
+    </div>
+
+    <div id="level-complete-modal" class="modal">
+        <div class="modal-box" style="border-color: var(--accent);">
+            <h2 style="color: var(--accent);">Уровень <span id="completed-lvl"></span> пройден!</h2>
+            <p id="level-complete-msg">Поздравляем! Открыт новый уровень!</p>
+
+            <div id="level-complete-buttons">
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p style="font-size: 0.8rem; color: #555; margin-top: 20px;">
+            Все права защищены пиксельной змейкой.
+        </p>
+    </footer>
+        <script src="script.js"></script>
+
+</body>
+</html>

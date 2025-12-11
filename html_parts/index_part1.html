@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Экономическая Змейка: Mobile Final</title>
+        <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+    <!-- Аудио элементы -->
+    <audio id="crunchSound" src="https://assets.mixkit.co/sfx/preview/mixkit-unlock-game-notification-253.mp3" preload="auto"></audio>
+    <audio id="clickSound" src="https://assets.mixkit.co/sfx/preview/mixkit-select-click-1109.mp3" preload="auto"></audio>
+    <audio id="buttonSound" src="https://assets.mixkit.co/sfx/preview/mixkit-plastic-bubble-click-1124.mp3" preload="auto"></audio>
+    <!-- НОВЫЕ ЗВУКИ -->
+    <audio id="crunchSound2" src="https://assets.mixkit.co/sfx/preview/mixkit-biting-into-an-apple-1990.mp3" preload="auto"></audio>
+    <audio id="smoothClick" src="https://assets.mixkit.co/sfx/preview/mixkit-mouse-click-close-1113.mp3" preload="auto"></audio>
+    <!-- ФОНОВАЯ МУЗЫКА -->
+    <audio id="backgroundMusic" loop preload="auto">
+        <source src="https://assets.mixkit.co/music/preview/mixkit-game-show-suspense-waiting-667.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="game-wrapper">
+        <canvas id="gc" width="340" height="340"></canvas>
+        <div id="ui-top">
+            <div id="home-button" onclick="goHome()">🏠 Домой</div>
+        </div>
+    </div>
+
+    <div id="game-stats-content">
+        <div style="color:var(--info); font-size: 1.1rem; text-align: center;">Игрок: <span id="player-nickname">...</span></div>
+        <div id="level-indicator" style="text-align: center;">Уровень 1: Начало</div>
+
+        <div class="currency-row">
+            <span style="color: var(--accent);">🍎 <span id="apples-count-ui">0</span></span>
+            <span style="color: var(--coin-color);">🪙 <span id="coins-count-ui">0</span></span>
+        </div>
+
+        <div class="stats-row">
+            <span>Скорость: <span id="speed-val">5.0</span>x</span>
+            <span>Длина: <span id="len-val">1</span></span>
+            <span>Вопросы: <span id="progress-val">0</span>/10</span>
+        </div>
+        <div class="bar-bg">
+            <div id="friendship-fill"></div>
+        </div>
+        <div class="friendship-counter">
+            Дружба: <span id="f-val">0</span>% (<span id="friendship-min">0</span>-<span id="friendship-max">100</span>)
+        </div>
+    </div>
+    <div id="controls-container">
+        <div id="controls-grid">
+            <div></div><div class="c-btn" id="btn-up">▲</div><div></div>
+            <div class="c-btn" id="btn-left">◄</div><div class="c-btn" id="btn-down">▼</div><div class="c-btn" id="btn-right">►</div>
+        </div>
+    </div>
+
+    <div id="device-select-modal" class="modal">
+        <div class="modal-box" style="border-color: var(--info);">
+            <h2 style="color:var(--info);">Выбор устройства</h2>
+            <p>На чем вы будете играть?</p>
+            <button class="btn-ans btn-primary" onclick="setDeviceMode('mobile')">📱 Телефон (сенсорное управление)</button>
+            <button class="btn-ans" onclick="setDeviceMode('pc')">💻 Компьютер (клавиатура)</button>
+        </div>
+    </div>
+
+    <!-- ОБНОВЛЕННОЕ ГЛАВНОЕ МЕНЮ С ПРОФИЛЕМ -->
+    <div id="main-menu-modal" class="modal">
+        <div class="modal-box" style="border-color: var(--primary); max-width: 800px;">
+            <div class="main-menu-with-profile">
+                <!-- Левая часть - профиль -->
+                <div class="profile-sidebar">
+                    <h2 style="color:var(--primary); text-align: center;">Профиль</h2>
+                    <div class="profile-avatar" onclick="document.getElementById('avatar-upload').click()">
+                        <img id="avatar-img" src="" alt="Аватар">
+                        <div class="avatar-initials" id="avatar-initials">?</div>
+                    </div>
+                    <input type="file" id="avatar-upload" class="avatar-upload" accept="image/*">
+                    <div class="profile-nickname" id="profile-nickname">...</div>
+                    <button class="btn-ans" onclick="changeNickname()" style="width: 100%; margin-top: 10px;">
+                        ✏️ Сменить ник
+                    </button>
+                    
+                    <div class="profile-stats">
+                        <h4 style="color: var(--accent); margin-bottom: 10px;">Статистика</h4>
+                        <div class="stat-item">
+                            <span>🍎 Яблок:</span>
+                            <span class="stat-value" id="profile-apples">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>🪙 Монет:</span>
+                            <span class="stat-value" id="profile-coins">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>❤️ Дружба:</span>
+                            <span class="stat-value" id="profile-friendship">0%</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>🏆 Уровень:</span>
+                            <span class="stat-value" id="profile-level">1</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>📅 Играет с:</span>
+                            <span class="stat-value" id="profile-creation-date">...</span>
+                        </div>
+                    </div>

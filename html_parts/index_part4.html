@@ -1,0 +1,107 @@
+            
+            <div class="settings-item">
+                <span>Звуки в игре:</span>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="sound-toggle" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+            
+            <div class="settings-item">
+                <span>Новогодний режим:</span>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="newyear-toggle">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+            
+            <button class="btn-ans btn-primary" onclick="saveSettings()">💾 Сохранить настройки</button>
+            
+            <button class="btn-ans btn-danger" onclick="showResetConfirm()" style="margin-top: 10px;">
+                🔄 Сбросить прогресс
+            </button>
+            
+            <button class="btn-ans" onclick="showMainMenu()" style="margin-top: 10px;">⬅️ Назад в Меню</button>
+        </div>
+    </div>
+
+    <!-- ОКНО ПОДТВЕРЖДЕНИЯ СБРОСА ПРОГРЕССА -->
+    <div id="reset-confirm-modal" class="modal">
+        <div class="modal-box" style="border-color: var(--danger);">
+            <h2 style="color: var(--danger);">⚠️ Сброс прогресса</h2>
+            <p>Вы уверены, что хотите полностью сбросить прогресс?</p>
+            <p style="color: #ccc; font-size: 0.9em;">Это удалит все ваши достижения, яблоки, монеты, скины и уровень дружбы.</p>
+            
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button class="btn-ans btn-danger" onclick="resetProgress()" style="flex: 1;">
+                    Да, сбросить
+                </button>
+                <button class="btn-ans" onclick="showSettings()" style="flex: 1;">
+                    Нет, отмена
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="register-modal" class="modal">
+        <div class="modal-box" style="border-color: var(--info);">
+            <h2 style="color:var(--info);">Добро пожаловать!</h2>
+            <p>Введите ваш никнейм для начала игры:</p>
+            <input type="text" id="nickname-input" placeholder="Ваш ник..." maxlength="15">
+            <button class="btn-ans btn-info" onclick="registerNickname()">Начать игру</button>
+            
+            <!-- Добавляем кнопку регистрации через Telegram -->
+            <div style="margin-top: 20px; border-top: 1px solid #444; padding-top: 10px;">
+                <p style="font-size: 0.9em; margin-bottom: 10px; color: #ccc;">Или войдите через Telegram:</p>
+                <button class="btn-ans btn-tg" onclick="registerViaTelegram()" style="background: #0088cc; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    <span style="font-size: 1.2rem;">📱</span>
+                    Войти через Telegram
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="level-select-modal" class="modal">
+        <div class="modal-box">
+            <h2>Выбери уровень сложности</h2>
+            <p style="color: var(--coin-color); font-size: 0.9em;">(Для открытия следующего уровня нужно 🪙)</p>
+            <div class="level-select" id="level-buttons-container"></div>
+            <button class="btn-ans" onclick="showMainMenu()">⬅️ Назад в Меню</button>
+        </div>
+    </div>
+
+    <!-- ОТДЕЛЬНОЕ ОКНО ИНВЕНТАРЯ -->
+    <div id="inventory-modal" class="modal">
+        <div class="modal-box">
+            <h2>Инвентарь</h2>
+            <p>🍎 Яблок: <span id="inventory-apples-count" class="chest-price">0</span></p>
+            <p>🪙 Монет: <span id="inventory-coins-count" class="chest-price">0</span></p>
+
+            <h3 style="margin-top: 20px;">Твои Кейсы</h3>
+            <div class="inventory-grid" id="chests-inventory-grid">
+                <!-- Заполнится динамически -->
+            </div>
+            
+            <h3 style="margin-top: 20px;">Твои Зелья</h3>
+            <div class="inventory-grid" id="potions-inventory-grid">
+                <!-- Заполнится динамически -->
+            </div>
+            
+            <h3 style="margin-top: 20px;">Твои Скины Змейки</h3>
+            <div class="inventory-grid" id="skins-inventory-grid">
+            </div>
+            
+            <h3 style="margin-top: 20px;">Твои Скины Яблок</h3>
+            <div class="inventory-grid" id="apple-skins-inventory-grid">
+            </div>
+            
+            <button class="btn-ans" onclick="showShop()" style="margin-top: 15px; background: var(--chest-color);">🛍️ Перейти в магазин</button>
+            <button class="btn-ans" onclick="showMainMenu()" style="margin-top: 10px;">⬅️ Назад в Меню</button>
+        </div>
+    </div>
+
+    <!-- ОТДЕЛЬНОЕ ОКНО МАГАЗИНА -->
+    <div id="shop-modal" class="modal">
+        <div class="modal-box">
+            <h2>Магазин</h2>
+            <p>🍎 Яблок: <span id="shop-apples-count" class="chest-price">0</span></p>

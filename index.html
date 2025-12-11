@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Экономическая Змейка: Mobile Final</title>
+        <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+        <!-- Аудио элементы с локальными файлами -->
+    <audio id="crunchSound" src="sounds/crunch.mp3" preload="auto"></audio>
+    <audio id="clickSound" src="sounds/click.mp3" preload="auto"></audio>
+    <audio id="buttonSound" src="sounds/button.mp3" preload="auto"></audio>
+    <!-- НОВЫЕ ЗВУКИ -->
+    <audio id="crunchSound2" src="sounds/crunch2.mp3" preload="auto"></audio>
+    <audio id="smoothClick" src="sounds/smooth-click.mp3" preload="auto"></audio>
+    <!-- Звук открытия кейса -->
+    <audio id="chestOpenSound" src="sounds/chest-open.mp3" preload="auto"></audio>
+    <!-- ФОНОВАЯ МУЗЫКА -->
+    <audio id="backgroundMusic" loop preload="auto">
+        <source src="music/background.mp3" type="audio/mpeg">
+        <!-- Резервный источник -->
+        <source src="https://assets.mixkit.co/music/preview/mixkit-game-show-suspense-waiting-667.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="game-wrapper">
+        <canvas id="gc" width="340" height="340"></canvas>
+        <div id="ui-top">
+            <div id="home-button" onclick="goHome()">🏠 Домой</div>
+        </div>
+    </div>
+
+    <div id="game-stats-content">
+        <div style="color:var(--info); font-size: 1.1rem; text-align: center;">Игрок: <span id="player-nickname">...</span></div>
+        <div id="level-indicator" style="text-align: center;">Уровень 1: Начало</div>
+
+        <div class="currency-row">
+            <span style="color: var(--accent);">🍎 <span id="apples-count-ui">0</span></span>
+            <span style="color: var(--coin-color);">🪙 <span id="coins-count-ui">0</span></span>
+        </div>
+
+        <div class="stats-row">
+            <span>Скорость: <span id="speed-val">5.0</span>x</span>
+            <span>Длина: <span id="len-val">1</span></span>
+            <span>Вопросы: <span id="progress-val">0</span>/10</span>
+        </div>
+        <div class="bar-bg">
+            <div id="friendship-fill"></div>
+        </div>
+        <div class="friendship-counter">
+            Дружба: <span id="f-val">0</span>% (<span id="friendship-min">0</span>-<span id="friendship-max">100</span>)
+        </div>
+    </div>
+    <div id="controls-container">
+        <div id="controls-grid">
+            <div></div><div class="c-btn" id="btn-up">▲</div><div></div>
+            <div class="c-btn" id="btn-left">◄</div><div class="c-btn" id="btn-down">▼</div><div class="c-btn" id="btn-right">►</div>
+        </div>
+    </div>
+
+    <div id="device-select-modal" class="modal">
+        <div class="modal-box" style="border-color: var(--info);">
+            <h2 style="color:var(--info);">Выбор устройства</h2>
+            <p>На чем вы будете играть?</p>
+            <button class="btn-ans btn-primary" onclick="setDeviceMode('mobile')">📱 Телефон (сенсорное управление)</button>
+            <button class="btn-ans" onclick="setDeviceMode('pc')">💻 Компьютер (клавиатура)</button>
+        </div>
+    </div>
+
+    <!-- ОБНОВЛЕННОЕ ГЛАВНОЕ МЕНЮ С ПРОФИЛЕМ -->
+    <div id="main-menu-modal" class="modal">
+        <div class="modal-box" style="border-color: var(--primary); max-width: 800px;">
+            <div class="main-menu-with-profile">
+                <!-- Левая часть - профиль -->
+                <div class="profile-sidebar">
+                    <h2 style="color:var(--primary); text-align: center;">Профиль</h2>
+                    <div class="profile-avatar" onclick="document.getElementById('avatar-upload').click()">
+                        <img id="avatar-img" src="" alt="Аватар">
+                        <div class="avatar-initials" id="avatar-initials">?</div>
+                    </div>
+                    <input type="file" id="avatar-upload" class="avatar-upload" accept="image/*">
+                    <div class="profile-nickname" id="profile-nickname">...</div>
+                    <button class="btn-ans" onclick="changeNickname()" style="width: 100%; margin-top: 10px;">
+                        ✏️ Сменить ник
+                    </button>
+                    
+                    <div class="profile-stats">
+                        <h4 style="color: var(--accent); margin-bottom: 10px;">Статистика</h4>
+                        <div class="stat-item">
+                            <span>🍎 Яблок:</span>
+                            <span class="stat-value" id="profile-apples">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>🪙 Монет:</span>
+                            <span class="stat-value" id="profile-coins">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>❤️ Дружба:</span>
+                            <span class="stat-value" id="profile-friendship">0%</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>🏆 Уровень:</span>
+                            <span class="stat-value" id="profile-level">1</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>📅 Играет с:</span>
+                            <span class="stat-value" id="profile-creation-date">...</span>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-actions">
+                        <button class="btn-ans" onclick="showAchievements()" style="width: 100%; margin-top: 10px;">
+                            🏅 Достижения
+                        </button>
+                        <button class="btn-ans btn-danger" onclick="showResetConfirm()" style="width: 100%; margin-top: 10px;">
+                            🔄 Сбросить мой прогресс
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Правая часть - меню -->
+                <div class="main-menu-content">
+                    <h1 style="color:var(--primary); text-align: center;">ЭКОНОМИЧЕСКАЯ ЗМЕЙКА</h1>
+                    <h3 id="menu-current-level" style="text-align: center;">Уровень: 1 (Начинающий)</h3>
+                    <div class="main-menu">
+                        <button onclick="showLevelSelect()">🕹️ Играть / Выбор уровня</button>
+                        <button onclick="showDailyQuests()">🎯 Ежедневные задания</button>
+                        <button onclick="showInventory()">🎒 Инвентарь</button>
+                        <button onclick="showShop()">🛍️ Магазин</button>
+                        <button onclick="showPromoCodes()">🎁 Промокоды</button>
+                        <button onclick="showLeaderboard()">🏆 Топ игроков</button>
+                        <button onclick="showSettings()">⚙️ Настройки</button>
+                        <button onclick="showAdminPanel()">📟 Админ панель</button>
+                    </div>
+                    <div style="margin-top: 30px; border-top: 1px solid #444; padding-top: 10px; text-align: center;">
+                        <p style="font-size: 0.9em; margin-bottom: 5px; color: #ccc;">Связь с разработчиком:</p>
+                        <a href="https://t.me/zmeika_znaniy" target="_blank" style="color: var(--info); font-weight: bold; text-decoration: none;">
+                            <span style="font-size: 1.2rem;">📧 Telegram: @zmeika_znaniy</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ОКНО ВВОДА ПАРОЛЯ АДМИНА -->
+    <div id="admin-password-modal" class="modal">
+        <div class="modal-box">
+            <h2>🔐 Введите пароль админа</h2>
+            <input type="password" id="admin-password-input" placeholder="Пароль" class="admin-input">
+            <button onclick="checkAdminPassword()" class="btn-ans btn-primary" style="width: 100%; margin-top: 10px;">
+                Войти
+            </button>
+            <button onclick="showMainMenu()" class="btn-ans" style="width: 100%; margin-top: 5px;">
+                Назад
+            </button>
+        </div>
+    </div>
+
+    <!-- АДМИН-ПАНЕЛЬ -->
+    <div id="admin-panel-modal" class="modal">
+        <div class="modal-box">
+            <h2>📟 Админ Панель</h2>
+            <p style="color: #FFD700;">Добро пожаловать, Админ!</p>
+            
+            <div class="admin-panel-grid">
+                <div class="admin-panel-item">
+                    <h4>🍎 Яблоки</h4>
+                    <input type="number" id="admin-apples-amount" value="100" min="1" max="99999" class="admin-input">
+                    <button onclick="adminAddApples()" class="admin-btn">Добавить</button>
+                </div>
+                
+                <div class="admin-panel-item">
+                    <h4>🪙 Монеты</h4>
+                    <input type="number" id="admin-coins-amount" value="50" min="1" max="9999" class="admin-input">
+                    <button onclick="adminAddCoins()" class="admin-btn">Добавить</button>
+                </div>
+                
+                <div class="admin-panel-item">
+                    <h4>🐍 Скин змейки</h4>
+                    <select id="admin-snake-skin" class="admin-input">
+                        <option value="default">Обычный</option>
+                        <option value="red_gradient">Красный градиент</option>
+                        <option value="tropical_diamond">Тропический алмаз</option>
+                        <option value="rgb_cycle">RGB перелив</option>
+                        <option value="poisonous">Ядовитая</option>
+                        <option value="lawyer">Змейка юрист</option>
+                        <option value="dragon">Змей горыныч</option>
+                    </select>
+                    <button onclick="adminAddSnakeSkin()" class="admin-btn">Выдать</button>
+                </div>
+                
+                <div class="admin-panel-item">
+                    <h4>🍎 Скин яблока</h4>
+                    <select id="admin-apple-skin" class="admin-input">
+                        <option value="default">Обычное</option>
+                        <option value="golden">Золотое</option>
+                        <option value="emerald">Изумрудное</option>
+                        <option value="diamond">Алмазное</option>
+                        <option value="matte">Матовое</option>
+                        <option value="egg">Яйцо</option>
+                        <option value="plant">Растение</option>
+                    </select>
+                    <button onclick="adminAddAppleSkin()" class="admin-btn">Выдать</button>
+                </div>
+                
+                <div class="admin-panel-item">
+                    <h4>📦 Сундуки</h4>
+                    <input type="number" id="admin-chests-amount" value="5" min="1" max="100" class="admin-input">
+                    <button onclick="adminAddChests()" class="admin-btn">Добавить</button>
+                </div>
+                
+                <div class="admin-panel-item">
+                    <h4>⚡ Быстрые действия</h4>
+                    <button onclick="adminUnlockAll()" class="admin-btn" style="background: #9C27B0;">
+                        Разблокировать всё
+                    </button>
+                    <button onclick="adminMaxStats()" class="admin-btn" style="background: #FF9800;">
+                        Макс. статы
+                    </button>
+                </div>
+                
+                <!-- НОВАЯ КНОПКА ДЛЯ СБРОСА ПРОГРЕССА ВСЕХ ИГРОКОВ -->
+                <div class="admin-panel-item">
+                    <h4>🔄 Сброс прогресса</h4>
+                    <button onclick="adminResetAllPlayers()" class="admin-btn" style="background: #ff4444;">
+                        Сбросить прогресс всех игроков
+                    </button>
+                </div>
+            </div>
+            
+            <div style="margin-top: 20px; border-top: 1px solid #444; padding-top: 10px;">
+                <button onclick="showMainMenu()" class="btn-ans" style="width: 100%;">
+                    ⬅️ Назад в Меню
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ОКНО ЛИДЕРБОРДА -->
+    <div id="leaderboard-modal" class="modal">
+        <div class="modal-box">
+            <h2>🏆 Топ 30 игроков</h2>
+            
+            <div class="leaderboard-tabs">
+                <button class="leaderboard-tab active" onclick="switchLeaderboardTab('apples')">🍎 По яблокам</button>
+                <button class="leaderboard-tab" onclick="switchLeaderboardTab('friendship')">❤️ По дружбе</button>
+            </div>
+            
+            <div class="leaderboard-container">
+                <table class="leaderboard-table" id="leaderboard-apples-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Игрок</th>
+                            <th>🍎 Яблоки</th>
+                            <th>❤️ Дружба</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-apples-body">
+                        <!-- Заполнится динамически -->
+                    </tbody>
+                </table>
+                
+                <table class="leaderboard-table" id="leaderboard-friendship-table" style="display: none;">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Игрок</th>
+                            <th>❤️ Дружба</th>
+                            <th>🍎 Яблоки</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-friendship-body">
+                        <!-- Заполнится динамически -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <p style="font-size: 0.8em; color: #aaa; margin-top: 10px;">
+                * Топ обновляется при сохранении прогресса
+            </p>
+            
+            <button class="btn-ans" onclick="showMainMenu()" style="margin-top: 15px;">⬅️ Назад в Меню</button>
+        </div>
+    </div>
+
+        <!-- ОКНО ПРОМОКОДОВ (ОБНОВЛЕННОЕ) -->
+    <div id="promo-modal" class="modal">
+        <div class="modal-box">
+            <h2>🎁 Промокоды</h2>
+            <p style="color: #ccc; margin-bottom: 15px;">Введите промокод для получения бонуса:</p>
+            
+            <div style="background: #2a2a2a; padding: 12px; border-radius: 8px; margin-bottom: 15px; border-left: 4px solid var(--accent);">
+                <p style="color: #FFD700; font-size: 0.9em; margin-bottom: 8px;">📋 Доступные промокоды:</p>
+                <div style="font-size: 0.85em; color: #aaa; line-height: 1.4;">
+                    <div> <span style="color: #ffffff;">Все промокоды можно найти в оффициальных источниках</span> - 📨 @ZmeykaZnaniy_bot</div>
+                </div>
+            </div>
+            
+            <input type="text" id="promo-code-input" placeholder="Введите промокод (маленькими буквами)" 
+                   style="width: 100%; padding: 12px; border-radius: 8px; border: 2px solid #555; background: #222; color: white; margin-bottom: 15px; box-sizing: border-box; font-size: 1em;">
+            
+            <button onclick="activatePromoCode()" class="btn-ans btn-primary" style="width: 100%; margin-bottom: 15px; font-size: 1.1em; padding: 12px;">
+                🎁 Активировать промокод
+            </button>
+            
+            <div style="margin-top: 20px; border-top: 1px solid #444; padding-top: 15px;">
+                <button onclick="togglePromoCodesList()" 
+                        style="background: none; border: none; color: #00bcd4; cursor: pointer; font-size: 0.9em; width: 100%; text-align: center; padding: 8px; border-radius: 5px; background: rgba(0, 188, 212, 0.1); margin-bottom: 10px;">
+                    ▼ Показать использованные промокоды
+                </button>
+                <div id="used-promo-codes-list" style="display: none; margin-top: 10px; background: #2a2a2a; padding: 15px; border-radius: 8px; border: 1px solid #444;">
+                    <!-- Список будет заполнен динамически -->
+                </div>
+                
+                <p style="font-size: 0.8em; margin-top: 15px; color: #aaa; text-align: center;">
+                    ⚠️ Каждый промокод можно использовать только один раз
+                </p>
+            </div>
+            
+            <button class="btn-ans" onclick="showMainMenu()" style="margin-top: 15px; background: #333;">⬅️ Назад в Меню</button>
+        </div>
+    </div>
+            
+            <button class="btn-ans" onclick="showMainMenu()" style="margin-top: 15px;">⬅️ Назад в Меню</button>
+        </div>
+    </div>
+
+    <!-- ОКНО НАСТРОЕК -->
+    <div id="settings-modal" class="modal">
+        <div class="modal-box">
+            <h2>⚙️ Настройки</h2>
+            
+            <div class="settings-item">
+                <span>Громкость звуков:</span>
+                <input type="range" min="0" max="100" value="50" class="volume-slider" id="volume-slider">
+                <span id="volume-value">50%</span>
+            </div>
+            
+            <div class="settings-item">
+                <span>Фоновая музыка:</span>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="music-toggle">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+            
+            <div class="settings-item">
+                <span>Звуки в игре:</span>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="sound-toggle" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+            
+            <div class="settings-item">
+                <span>Новогодний режим:</span>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="newyear-toggle">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+            
+            <button class="btn-ans btn-primary" onclick="saveSettings()">💾 Сохранить настройки</button>
+            
+            <button class="btn-ans btn-danger" onclick="showResetConfirm()" style="margin-top: 10px;">
+                🔄 Сбросить прогресс
+            </button>
+            
+            <button class="btn-ans" onclick="showMainMenu()" style="margin-top: 10px;">⬅️ Назад в Меню</button>
+        </div>
+    </div>
+
+    <!-- ОКНО ПОДТВЕРЖДЕНИЯ СБРОСА ПРОГРЕССА -->
+    <div id="reset-confirm-modal" class="modal">
+        <div class="modal-box" style="border-color: var(--danger);">
+            <h2 style="color: var(--danger);">⚠️ Сброс прогресса</h2>
+            <p>Вы уверены, что хотите полностью сбросить прогресс?</p>
+            <p style="color: #ccc; font-size: 0.9em;">Это удалит все ваши достижения, яблоки, монеты, скины и уровень дружбы.</p>
+            
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button class="btn-ans btn-danger" onclick="resetProgress()" style="flex: 1;">
+                    Да, сбросить
+                </button>
+                <button class="btn-ans" onclick="showSettings()" style="flex: 1;">
+                    Нет, отмена
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="register-modal" class="modal">
+        <div class="modal-box" style="border-color: var(--info);">
+            <h2 style="color:var(--info);">Добро пожаловать!</h2>
+            <p>Введите ваш никнейм для начала игры:</p>
+            <input type="text" id="nickname-input" placeholder="Ваш ник..." maxlength="15">
+            <button class="btn-ans btn-info" onclick="registerNickname()">Начать игру</button>
+            
+            <!-- Добавляем кнопку регистрации через Telegram -->
+            <div style="margin-top: 20px; border-top: 1px solid #444; padding-top: 10px;">
+                <p style="font-size: 0.9em; margin-bottom: 10px; color: #ccc;">Или войдите через Telegram:</p>
+                <button class="btn-ans btn-tg" onclick="registerViaTelegram()" style="background: #0088cc; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    <span style="font-size: 1.2rem;">📱</span>
+                    Войти через Telegram
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="level-select-modal" class="modal">
+        <div class="modal-box">
+            <h2>Выбери уровень сложности</h2>
+            <p style="color: var(--coin-color); font-size: 0.9em;">(Для открытия следующего уровня нужно 🪙)</p>
+            <div class="level-select" id="level-buttons-container"></div>
+            <button class="btn-ans" onclick="showMainMenu()">⬅️ Назад в Меню</button>
+        </div>
+    </div>
+
+    <!-- ОТДЕЛЬНОЕ ОКНО ИНВЕНТАРЯ -->
+    <div id="inventory-modal" class="modal">
+        <div class="modal-box">
+            <h2>Инвентарь</h2>
+            <p>🍎 Яблок: <span id="inventory-apples-count" class="chest-price">0</span></p>
+            <p>🪙 Монет: <span id="inventory-coins-count" class="chest-price">0</span></p>
+
+            <h3 style="margin-top: 20px;">Твои Кейсы</h3>
+            <div class="inventory-grid" id="chests-inventory-grid">
+                <!-- Заполнится динамически -->
+            </div>
+            
+            <h3 style="margin-top: 20px;">Твои Зелья</h3>
+            <div class="inventory-grid" id="potions-inventory-grid">
+                <!-- Заполнится динамически -->
+            </div>
+            
+            <h3 style="margin-top: 20px;">Твои Скины Змейки</h3>
+            <div class="inventory-grid" id="skins-inventory-grid">
+            </div>
+            
+            <h3 style="margin-top: 20px;">Твои Скины Яблок</h3>
+            <div class="inventory-grid" id="apple-skins-inventory-grid">
+            </div>
+            
+            <button class="btn-ans" onclick="showShop()" style="margin-top: 15px; background: var(--chest-color);">🛍️ Перейти в магазин</button>
+            <button class="btn-ans" onclick="showMainMenu()" style="margin-top: 10px;">⬅️ Назад в Меню</button>
+        </div>
+    </div>
+
+    <!-- ОТДЕЛЬНОЕ ОКНО МАГАЗИНА -->
+    <div id="shop-modal" class="modal">
+        <div class="modal-box">
+            <h2>Магазин</h2>
+            <p>🍎 Яблок: <span id="shop-apples-count" class="chest-price">0</span></p>
+            <p>🪙 Монет: <span id="shop-coins-count" class="chest-price">0</span></p>
+
+            <!-- ВКЛАДКИ МАГАЗИНА -->
+            <div class="shop-tabs">
+                <button class="shop-tab active" onclick="switchShopTab('skins')">🐍 Скины</button>
+                <button class="shop-tab" onclick="switchShopTab('chests')">📦 Кейсы</button>
+                <button class="shop-tab" onclick="switchShopTab('potions')">🧪 Зелья</button>
+            </div>
+            
+            <!-- СОДЕРЖАНИЕ ВКЛАДКИ СКИНОВ -->
+            <div id="skins-tab-content" class="shop-content active">
+                <h3 style="margin-top: 10px;">Скины для змейки</h3>
+                <div class="shop-grid" id="snake-skins-shop-grid">
+                    <!-- Заполнится динамически -->
+                </div>
+                
+                <h3 style="margin-top: 20px;">Скины для яблок</h3>
+                <div class="shop-grid" id="apple-skins-shop-grid">
+                    <!-- Заполнится динамически -->
+                </div>
+            </div>
+            
+            <!-- СОДЕРЖАНИЕ ВКЛАДКИ КЕЙСОВ -->
+            <div id="chests-tab-content" class="shop-content">
+                <h3 style="margin-top: 10px;">Кейсы</h3>
+                <div class="shop-grid" id="chests-shop-grid">
+                    <!-- Заполнится динамически -->
+                </div>
+            </div>
+            
+            <!-- СОДЕРЖАНИЕ ВКЛАДКИ ЗЕЛИЙ -->
+            <div id="potions-tab-content" class="shop-content">
+                <h3 style="margin-top: 10px;">Зелья для фарм-режима</h3>
+                <div class="shop-grid" id="potions-shop-grid">
+                    <!-- Заполнится динамически -->
+                </div>
+            </div>
+            
+            <button class="btn-ans" onclick="showInventory()" style="margin-top: 15px;">🎒 Перейти в инвентарь</button>
+            <button class="btn-ans" onclick="showMainMenu()" style="margin-top: 10px;">⬅️ Назад в Меню</button>
+        </div>
+    </div>
+
+    <div id="quiz-modal" class="modal">
+        <div class="modal-box" style="border-color: var(--accent);">
+            <h3 id="lvl-title" style="color:var(--accent);">Вопрос</h3>
+            <p id="q-text" style="font-size: 1.1em; margin-bottom: 15px;">...</p>
+            <div id="answers-area"></div>
+        </div>
+    </div>
+
+    <div id="chest-open-modal" class="modal">
+    <div class="modal-box" style="border-color: var(--chest-accent);">
+        <h2 style="color: var(--chest-accent);">Открытие кейса!</h2>
+        <p>Вы получили:</p>
+        <h1 id="unlocked-skin-name" style="color: var(--accent); margin: 15px 0;">...</h1>
+        <div id="unlocked-skin-preview" class="skin-preview" style="width: 50px; height: 25px; margin-bottom: 20px;"></div>
+        <button class="btn-primary" onclick="openChestFinalize()">Отлично!</button>
+    </div>
+</div>
+
+    <div id="lose-modal" class="modal">
+        <div class="modal-box" style="border-color: var(--danger);">
+            <h1 style="color: var(--danger); font-size: 2rem;">ТЫ ДУРАК!</h1>
+            <p>Ты исчерпал лимит ошибок. Змейка исчезла.</p>
+            <p>Твой прогресс дружбы был: <span id="lose-score">0</span>%</p>
+            <!-- ОБНОВЛЕНЫ КНОПКИ -->
+            <button class="btn-ans btn-primary" onclick="restartLevel()">🔄 Начать заново</button>
+            <button class="btn-ans" onclick="showMainMenu()">⬅️ Вернуться в меню</button>
+            <button class="btn-ans btn-tg" onclick="shareOnTelegram('lose')">📢 Поделиться в Telegram</button>
+            <button class="btn-ans" onclick="showLevelSelect()">Выбрать уровень</button>
+        </div>
+    </div>
+
+    <div id="win-modal" class="modal">
+        <div class="modal-box" style="border-color: var(--primary);">
+            <h2 style="color: var(--primary);">ЛУЧШИЕ ДРУЗЬЯ! 🎉</h2>
+            <p>Ты прошел все уровни и подружился со змейкой!</p>
+            <button class="btn-ans btn-primary" id="pet-btn" onclick="petSnake()">👋 Погладить змейку</button>
+            <button class="btn-ans btn-tg" onclick="shareOnTelegram('win')">📢 Поделиться в Telegram</button>
+            <button class="btn-ans" onclick="showMainMenu()" style="margin-top: 15px; font-size: 0.8rem; background: #333;">🏠 Вернуться в Главное меню</button>
+        </div>
+    </div>
+
+    <div id="level-complete-modal" class="modal">
+        <div class="modal-box" style="border-color: var(--accent);">
+            <h2 style="color: var(--accent);">Уровень <span id="completed-lvl"></span> пройден!</h2>
+            <p id="level-complete-msg">Поздравляем! Открыт новый уровень!</p>
+
+            <div id="level-complete-buttons">
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p style="font-size: 0.8rem; color: #555; margin-top: 20px;">
+            Все права защищены пиксельной змейкой.
+        </p>
+    </footer>
+        <script src="script.js"></script>
+
+</body>
+</html>

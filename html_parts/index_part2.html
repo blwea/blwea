@@ -1,0 +1,107 @@
+                    
+                    <div class="profile-actions">
+                        <button class="btn-ans" onclick="showAchievements()" style="width: 100%; margin-top: 10px;">
+                            🏅 Достижения
+                        </button>
+                        <button class="btn-ans btn-danger" onclick="showResetConfirm()" style="width: 100%; margin-top: 10px;">
+                            🔄 Сбросить мой прогресс
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Правая часть - меню -->
+                <div class="main-menu-content">
+                    <h1 style="color:var(--primary); text-align: center;">ЭКОНОМИЧЕСКАЯ ЗМЕЙКА</h1>
+                    <h3 id="menu-current-level" style="text-align: center;">Уровень: 1 (Начинающий)</h3>
+                    <div class="main-menu">
+                        <button onclick="showLevelSelect()">🕹️ Играть / Выбор уровня</button>
+                        <button onclick="showDailyQuests()">🎯 Ежедневные задания</button>
+                        <button onclick="showInventory()">🎒 Инвентарь</button>
+                        <button onclick="showShop()">🛍️ Магазин</button>
+                        <button onclick="showPromoCodes()">🎁 Промокоды</button>
+                        <button onclick="showLeaderboard()">🏆 Топ игроков</button>
+                        <button onclick="showSettings()">⚙️ Настройки</button>
+                        <button onclick="showAdminPanel()">📟 Админ панель</button>
+                    </div>
+                    <div style="margin-top: 30px; border-top: 1px solid #444; padding-top: 10px; text-align: center;">
+                        <p style="font-size: 0.9em; margin-bottom: 5px; color: #ccc;">Связь с разработчиком:</p>
+                        <a href="https://t.me/zmeika_znaniy" target="_blank" style="color: var(--info); font-weight: bold; text-decoration: none;">
+                            <span style="font-size: 1.2rem;">📧 Telegram: @zmeika_znaniy</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ОКНО ВВОДА ПАРОЛЯ АДМИНА -->
+    <div id="admin-password-modal" class="modal">
+        <div class="modal-box">
+            <h2>🔐 Введите пароль админа</h2>
+            <input type="password" id="admin-password-input" placeholder="Пароль" class="admin-input">
+            <button onclick="checkAdminPassword()" class="btn-ans btn-primary" style="width: 100%; margin-top: 10px;">
+                Войти
+            </button>
+            <button onclick="showMainMenu()" class="btn-ans" style="width: 100%; margin-top: 5px;">
+                Назад
+            </button>
+        </div>
+    </div>
+
+    <!-- АДМИН-ПАНЕЛЬ -->
+    <div id="admin-panel-modal" class="modal">
+        <div class="modal-box">
+            <h2>📟 Админ Панель</h2>
+            <p style="color: #FFD700;">Добро пожаловать, Админ!</p>
+            
+            <div class="admin-panel-grid">
+                <div class="admin-panel-item">
+                    <h4>🍎 Яблоки</h4>
+                    <input type="number" id="admin-apples-amount" value="100" min="1" max="99999" class="admin-input">
+                    <button onclick="adminAddApples()" class="admin-btn">Добавить</button>
+                </div>
+                
+                <div class="admin-panel-item">
+                    <h4>🪙 Монеты</h4>
+                    <input type="number" id="admin-coins-amount" value="50" min="1" max="9999" class="admin-input">
+                    <button onclick="adminAddCoins()" class="admin-btn">Добавить</button>
+                </div>
+                
+                <div class="admin-panel-item">
+                    <h4>🐍 Скин змейки</h4>
+                    <select id="admin-snake-skin" class="admin-input">
+                        <option value="default">Обычный</option>
+                        <option value="red_gradient">Красный градиент</option>
+                        <option value="tropical_diamond">Тропический алмаз</option>
+                        <option value="rgb_cycle">RGB перелив</option>
+                        <option value="poisonous">Ядовитая</option>
+                        <option value="lawyer">Змейка юрист</option>
+                        <option value="dragon">Змей горыныч</option>
+                    </select>
+                    <button onclick="adminAddSnakeSkin()" class="admin-btn">Выдать</button>
+                </div>
+                
+                <div class="admin-panel-item">
+                    <h4>🍎 Скин яблока</h4>
+                    <select id="admin-apple-skin" class="admin-input">
+                        <option value="default">Обычное</option>
+                        <option value="golden">Золотое</option>
+                        <option value="emerald">Изумрудное</option>
+                        <option value="diamond">Алмазное</option>
+                        <option value="matte">Матовое</option>
+                        <option value="egg">Яйцо</option>
+                        <option value="plant">Растение</option>
+                    </select>
+                    <button onclick="adminAddAppleSkin()" class="admin-btn">Выдать</button>
+                </div>
+                
+                <div class="admin-panel-item">
+                    <h4>📦 Сундуки</h4>
+                    <input type="number" id="admin-chests-amount" value="5" min="1" max="100" class="admin-input">
+                    <button onclick="adminAddChests()" class="admin-btn">Добавить</button>
+                </div>
+                
+                <div class="admin-panel-item">
+                    <h4>⚡ Быстрые действия</h4>
+                    <button onclick="adminUnlockAll()" class="admin-btn" style="background: #9C27B0;">
+                        Разблокировать всё
